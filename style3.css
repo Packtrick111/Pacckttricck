@@ -1,0 +1,170 @@
+
+<link rel="stylesheet" href="style.css">{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background-color:#f4f4f4;
+}
+
+/* GRID PRINCIPAL */
+.container{
+    display:grid;
+    grid-template-rows:auto auto 1fr auto;
+    min-height:100vh;
+}
+
+/* HEADER - FLEXBOX */
+header{
+    background:#1e3a8a;
+    color:white;
+    padding:20px 40px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav{
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+}
+
+nav a:hover{
+    text-decoration:underline;
+}
+
+/* BANNER */
+.banner{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+}
+
+.banner button{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* GRID DOS CURSOS */
+.cursos{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    padding:40px;
+}
+
+/* CARD - FLEXBOX */
+.card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+
+    display:flex;
+    flex-direction:column;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    flex:1;
+}
+
+.preco{
+    color:green;
+    font-weight:bold;
+}
+
+.btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:5px;
+    cursor:pointer;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+/* FOOTER */
+footer{
+    background:#1e293b;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* TABLET - 2 COLUNAS */
+@media (max-width: 992px){
+
+    .cursos{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    header{
+        padding:20px;
+    }
+}
+
+/* MOBILE - 1 COLUNA */
+@media (max-width: 600px){
+
+    header{
+        flex-direction:column;
+        text-align:center;
+        gap:15px;
+    }
+
+    nav{
+        flex-direction:column;
+    }
+
+    .cursos{
+        grid-template-columns:1fr;
+        padding:20px;
+    }
+
+    .banner h1{
+        font-size:1.8rem;
+    }
+}
